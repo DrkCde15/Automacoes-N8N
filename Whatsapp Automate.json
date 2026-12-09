@@ -1,0 +1,503 @@
+{
+  "name": "Whatsapp Automate",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c400eca7-359f-4ff0-bafa-9592ef7a8d4d",
+      "name": "Webhook",
+      "webhookId": "fbdb2aab-e11b-47c5-8e94-f923b6ccf72f"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "913a98f3-2816-4514-9119-ba92c1eac3f7",
+              "name": "session",
+              "value": "={{ $json.body.session }}",
+              "type": "string"
+            },
+            {
+              "id": "233dd4c8-9427-4706-abb9-6a95313bb305",
+              "name": "chatId",
+              "value": "={{ $json.body.payload.from }}",
+              "type": "string"
+            },
+            {
+              "id": "12f9c4e3-6aab-4712-a7c0-018e512c5c7e",
+              "name": "pushName",
+              "value": "={{ $json.body.payload._data.Info.PushName }}",
+              "type": "string"
+            },
+            {
+              "id": "1463331c-db96-4679-b574-f70e64072b93",
+              "name": "payload_id",
+              "value": "={{ $json.body.payload.id }}",
+              "type": "string"
+            },
+            {
+              "id": "0f684b2a-9f7d-4b8c-8049-3a47b37f25d9",
+              "name": "event",
+              "value": "={{ $json.body.event }}",
+              "type": "string"
+            },
+            {
+              "id": "12a8d939-b684-43f3-a932-89e443cf2c1b",
+              "name": "message",
+              "value": "={{ $json.body.payload.body }}",
+              "type": "string"
+            },
+            {
+              "id": "e9c247e7-50cf-4878-b4f9-96d55b3e0aa9",
+              "name": "fromMe",
+              "value": "={{ $json.body.payload.fromMe }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        256,
+        0
+      ],
+      "id": "0f3fc0a8-3954-4531-b56a-61db2ad09a60",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.event }}",
+                    "rightValue": "message",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "9f4e2480-375d-4649-bbf8-44fe1f85dfce"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        0
+      ],
+      "id": "68ae6a54-adbf-4882-82c8-3846a1df1c6e",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "Voce eh um assistente geral que ajuda todos os usuarios com suas duvidas"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        704,
+        0
+      ],
+      "id": "8f33acbb-8a47-4496-9bd9-ca8506a8613d",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        208
+      ],
+      "id": "3366def3-f9c0-407d-9777-5bf3d9e2ad70",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "PX2qJLRkzEDtg8UR",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Edit Fields').item.json.chatId }}",
+        "sessionTTL": 3600,
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.6,
+      "position": [
+        720,
+        208
+      ],
+      "id": "5f54dc7b-8acb-4d4c-ac6d-9c0ae4b78585",
+      "name": "Redis Chat Memory",
+      "credentials": {
+        "redis": {
+          "id": "zCMy17H9Trweaz0P",
+          "name": "Redis account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Seen",
+        "session": "={{ $('Edit Fields').item.json.session }}",
+        "chatId": "={{ $('Edit Fields').item.json.chatId }}",
+        "messageId": "={{ $('Edit Fields').item.json.message }}",
+        "participant": "",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-waha.WAHA",
+      "typeVersion": 202411,
+      "position": [
+        1056,
+        0
+      ],
+      "id": "6e4cab42-4241-408a-a84b-2f5573c563ea",
+      "name": "Send Seen",
+      "credentials": {
+        "wahaApi": {
+          "id": "anhGD4lWEWtc7VA0",
+          "name": "WAHA account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Chatting",
+        "operation": "Send Text",
+        "session": "={{ $('Edit Fields').item.json.session }}",
+        "chatId": "={{ $('Edit Fields').item.json.chatId }}",
+        "text": "={{ $('AI Agent').item.json.output }}",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-waha.WAHA",
+      "typeVersion": 202411,
+      "position": [
+        1280,
+        0
+      ],
+      "id": "f5dd75b7-ec2d-4fe6-a21c-a8e3cb5e8b43",
+      "name": "Send a text message",
+      "credentials": {
+        "wahaApi": {
+          "id": "anhGD4lWEWtc7VA0",
+          "name": "WAHA account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "accept": "application/json, text/plain, */*",
+            "content-type": "application/json",
+            "user-agent": "WAHA/2026.11.1",
+            "x-webhook-request-id": "462ym92mxg7be55",
+            "x-webhook-timestamp": "1796825174873",
+            "content-length": "3780",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "host": "n8n:5678",
+            "connection": "keep-alive"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "id": "evt_01m9dj0mtswvyze8p8tzdw2q85",
+            "timestamp": 1796825174873,
+            "event": "message",
+            "session": "default",
+            "metadata": {},
+            "me": {
+              "id": "5511982553849@c.us",
+              "pushName": "Júlio",
+              "lid": "116578431590552@lid",
+              "jid": "5511982553849:32@s.whatsapp.net",
+              "reachoutTimelock": null,
+              "messageCapping": {
+                "cappingStatus": "NONE",
+                "totalQuota": -1,
+                "usedQuota": 0,
+                "cycleStart": 1796094000,
+                "cycleEnd": 1798772399,
+                "mvStatus": "NOT_ELIGIBLE",
+                "oteStatus": "NOT_ELIGIBLE"
+              }
+            },
+            "payload": {
+              "id": "false_120363408072121312@g.us_3EB0E4B27B4B1B62432A48_67959334682627@lid",
+              "timestamp": 1796825173,
+              "from": "120363408072121312@g.us",
+              "fromMe": false,
+              "source": "app",
+              "body": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+              "to": "67959334682627@lid",
+              "participant": "67959334682627@lid",
+              "hasMedia": false,
+              "media": null,
+              "ack": 2,
+              "location": null,
+              "vCards": null,
+              "ackName": "DEVICE",
+              "replyTo": null,
+              "isGroupStatus": false,
+              "_data": {
+                "Info": {
+                  "Chat": "120363408072121312@g.us",
+                  "Sender": "67959334682627:72@lid",
+                  "IsFromMe": false,
+                  "IsGroup": true,
+                  "AddressingMode": "lid",
+                  "SenderAlt": "553598346070:72@s.whatsapp.net",
+                  "RecipientAlt": "",
+                  "BroadcastListOwner": "",
+                  "BroadcastRecipients": null,
+                  "ID": "3EB0E4B27B4B1B62432A48",
+                  "ServerID": 0,
+                  "Type": "media",
+                  "PushName": "🖖🏽",
+                  "Timestamp": "2026-12-09T14:06:13Z",
+                  "Category": "",
+                  "Multicast": false,
+                  "MediaType": "url",
+                  "Edit": "",
+                  "MsgBotInfo": {
+                    "EditType": "",
+                    "EditTargetID": "",
+                    "EditSenderTimestampMS": "0001-01-01T00:00:00Z",
+                    "ClientThreadID": ""
+                  },
+                  "MsgMetaInfo": {
+                    "TargetID": "",
+                    "TargetSender": "",
+                    "TargetChat": "",
+                    "DeprecatedLIDSession": null,
+                    "ThreadMessageID": "",
+                    "ThreadMessageSenderJID": ""
+                  },
+                  "StanzaTag": "message",
+                  "VerifiedName": null,
+                  "DeviceSentMeta": null
+                },
+                "Message": {
+                  "extendedTextMessage": {
+                    "text": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+                    "matchedText": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+                    "description": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+                    "title": "www.facebook.com",
+                    "previewType": 0,
+                    "contextInfo": {
+                      "expiration": 86400,
+                      "disappearingMode": {
+                        "initiator": 0,
+                        "trigger": 1
+                      }
+                    },
+                    "inviteLinkGroupTypeV2": 0
+                  },
+                  "messageContextInfo": {
+                    "messageSecret": "8/X89rS/BGTXJTya4/fvsm6Gr6fNnpyx3bxwnEqTDEQ=",
+                    "limitSharingV2": {
+                      "sharingLimited": true,
+                      "trigger": 3,
+                      "limitSharingSettingTimestamp": 1778986544749,
+                      "initiatedByMe": false
+                    }
+                  }
+                },
+                "IsEphemeral": false,
+                "IsViewOnce": false,
+                "IsViewOnceV2": false,
+                "IsViewOnceV2Extension": false,
+                "IsDocumentWithCaption": false,
+                "IsLottieSticker": false,
+                "IsAudioSticker": false,
+                "IsGroupMentioned": false,
+                "IsBotInvoke": false,
+                "IsEdit": false,
+                "IsSpoiler": false,
+                "SourceWebMsg": null,
+                "UnavailableRequestID": "",
+                "RetryCount": 0,
+                "NewsletterMeta": null,
+                "RawMessage": {
+                  "extendedTextMessage": {
+                    "text": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+                    "matchedText": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+                    "description": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
+                    "title": "www.facebook.com",
+                    "previewType": 0,
+                    "contextInfo": {
+                      "expiration": 86400,
+                      "disappearingMode": {
+                        "initiator": 0,
+                        "trigger": 1
+                      }
+                    },
+                    "inviteLinkGroupTypeV2": 0
+                  },
+                  "messageContextInfo": {
+                    "messageSecret": "8/X89rS/BGTXJTya4/fvsm6Gr6fNnpyx3bxwnEqTDEQ=",
+                    "limitSharingV2": {
+                      "sharingLimited": true,
+                      "trigger": 3,
+                      "limitSharingSettingTimestamp": 1778986544749,
+                      "initiatedByMe": false
+                    }
+                  }
+                },
+                "Status": 3
+              }
+            },
+            "engine": "GOWS",
+            "environment": {
+              "version": "2026.11.1",
+              "engine": "GOWS",
+              "tier": "CORE",
+              "browser": null,
+              "platform": "linux/x64",
+              "worker": {
+                "id": null
+              }
+            }
+          },
+          "webhookUrl": "http://localhost:5679/webhook-test/webhook",
+          "executionMode": "test"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Seen": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "56309e2d-6d06-409e-a38b-de49f77f20a8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "128d25b9653565f7c2bab56aa605e9d0ddc12265648b4694fd78646a633f4ad1"
+  },
+  "nodeGroups": [],
+  "id": "g6chTkvgH1ogblW8",
+  "tags": []
+}
