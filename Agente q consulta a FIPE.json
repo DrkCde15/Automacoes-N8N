@@ -12,8 +12,7 @@
         0
       ],
       "id": "d49936f0-e34b-46aa-9875-c0bfd58d29cc",
-      "name": "When chat message received",
-      "webhookId": "40c823a1-e95b-4214-a567-4aaccf02f576"
+      "name": "When chat message received"
     },
     {
       "parameters": {
@@ -39,13 +38,7 @@
         192
       ],
       "id": "edfe74df-694b-47f2-b934-85584e68d059",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "PX2qJLRkzEDtg8UR",
-          "name": "Google Gemini(PaLM) Api account 2"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {},
@@ -56,13 +49,7 @@
         240
       ],
       "id": "231bd7cb-6af5-470c-9472-1f9dcb77f416",
-      "name": "Postgres Chat Memory",
-      "credentials": {
-        "postgres": {
-          "id": "6HnM0A6NCP1jvtZG",
-          "name": "Postgres account 2"
-        }
-      }
+      "name": "Postgres Chat Memory"
     },
     {
       "parameters": {
@@ -79,7 +66,6 @@
       "name": "HTTP Request"
     }
   ],
-  "pinData": {},
   "connections": {
     "When chat message received": {
       "main": [
@@ -131,12 +117,9 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "3f4c75ae-175a-48df-ba33-0081f0f3212b",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "128d25b9653565f7c2bab56aa605e9d0ddc12265648b4694fd78646a633f4ad1"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
-  "id": "6OkPpYohOeue8K3J",
   "tags": []
 }

@@ -41,7 +41,7 @@ Webhook (WAHA) → Edit Fields → Switch (evento = message) → AI Agent → Se
 - **IA:** Google Gemini com prompt de assistente geral; memória Redis por conversa (10 mensagens de contexto).
 - **Resposta:** mensagem de texto enviada de volta pelo WAHA, após marcar como vista.
 
-> O arquivo contém `pinData` com um payload de teste capturado do WAHA. Veja a seção [Segurança](#segurança).
+> Os arquivos foram publicados sem `pinData` e sem referências de credenciais. Veja a seção [Segurança](#segurança).
 
 ## Requisitos
 
@@ -70,16 +70,23 @@ Webhook (WAHA) → Edit Fields → Switch (evento = message) → AI Agent → Se
 ```
 .
 ├── README.md
+├── .env.example
 ├── Agente q consulta a FIPE.json
 └── Whatsapp Automate.json
 ```
 
+## Configuração com variáveis de ambiente
+
+O arquivo `.env.example` lista variáveis que podem ser usadas nos workflows via expressões do n8n (`$env.NOME`), como a URL da API FIPE e o caminho do webhook. Ele é apenas um modelo: copie-o para `.env` no ambiente do n8n, carregue as variáveis no processo e ajuste os nós conforme necessário.
+
+Credenciais não vão no `.env`: elas devem ser cadastradas no gerenciador de credenciais do n8n e associadas aos nós após a importação.
+
 ## Segurança
 
-Os arquivos exportados podem conter informações sensíveis da instância de origem, como:
+Antes da publicação, os JSONs passaram por uma limpeza que removeu:
 
-- IDs e nomes de credenciais (as chaves/tokens **não** são exportados pelo n8n);
-- `instanceId` e `webhookId`;
-- `pinData` com um payload real de teste do WAHA, incluindo números de telefone e nome de participantes.
+- o `pinData` (payload de teste do WAHA com números de telefone e nomes de participantes);
+- as referências de credenciais (`credentials`), que devem ser reassociadas no n8n;
+- `instanceId`, `webhookId`, `versionId` e o ID original do workflow da instância de origem.
 
-Antes de compartilhar publicamente, revise esses dados e remova o que não deseja expor. Nunca commite chaves de API ou tokens reais.
+Nenhuma chave de API ou token estava presente nos arquivos — o n8n não exporta os segredos das credenciais. Ainda assim, nunca commite `.env` com valores reais: use apenas o `.env.example` versionado.

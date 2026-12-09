@@ -14,8 +14,7 @@
         0
       ],
       "id": "c400eca7-359f-4ff0-bafa-9592ef7a8d4d",
-      "name": "Webhook",
-      "webhookId": "fbdb2aab-e11b-47c5-8e94-f923b6ccf72f"
+      "name": "Webhook"
     },
     {
       "parameters": {
@@ -143,13 +142,7 @@
         208
       ],
       "id": "3366def3-f9c0-407d-9777-5bf3d9e2ad70",
-      "name": "Google Gemini Chat Model",
-      "credentials": {
-        "googlePalmApi": {
-          "id": "PX2qJLRkzEDtg8UR",
-          "name": "Google Gemini(PaLM) Api account 2"
-        }
-      }
+      "name": "Google Gemini Chat Model"
     },
     {
       "parameters": {
@@ -165,13 +158,7 @@
         208
       ],
       "id": "5f54dc7b-8acb-4d4c-ac6d-9c0ae4b78585",
-      "name": "Redis Chat Memory",
-      "credentials": {
-        "redis": {
-          "id": "zCMy17H9Trweaz0P",
-          "name": "Redis account"
-        }
-      }
+      "name": "Redis Chat Memory"
     },
     {
       "parameters": {
@@ -190,13 +177,7 @@
         0
       ],
       "id": "6e4cab42-4241-408a-a84b-2f5573c563ea",
-      "name": "Send Seen",
-      "credentials": {
-        "wahaApi": {
-          "id": "anhGD4lWEWtc7VA0",
-          "name": "WAHA account"
-        }
-      }
+      "name": "Send Seen"
     },
     {
       "parameters": {
@@ -214,200 +195,9 @@
         0
       ],
       "id": "f5dd75b7-ec2d-4fe6-a21c-a8e3cb5e8b43",
-      "name": "Send a text message",
-      "credentials": {
-        "wahaApi": {
-          "id": "anhGD4lWEWtc7VA0",
-          "name": "WAHA account"
-        }
-      }
+      "name": "Send a text message"
     }
   ],
-  "pinData": {
-    "Webhook": [
-      {
-        "json": {
-          "headers": {
-            "accept": "application/json, text/plain, */*",
-            "content-type": "application/json",
-            "user-agent": "WAHA/2026.11.1",
-            "x-webhook-request-id": "462ym92mxg7be55",
-            "x-webhook-timestamp": "1796825174873",
-            "content-length": "3780",
-            "accept-encoding": "gzip, compress, deflate, br",
-            "host": "n8n:5678",
-            "connection": "keep-alive"
-          },
-          "params": {},
-          "query": {},
-          "body": {
-            "id": "evt_01m9dj0mtswvyze8p8tzdw2q85",
-            "timestamp": 1796825174873,
-            "event": "message",
-            "session": "default",
-            "metadata": {},
-            "me": {
-              "id": "5511982553849@c.us",
-              "pushName": "Júlio",
-              "lid": "116578431590552@lid",
-              "jid": "5511982553849:32@s.whatsapp.net",
-              "reachoutTimelock": null,
-              "messageCapping": {
-                "cappingStatus": "NONE",
-                "totalQuota": -1,
-                "usedQuota": 0,
-                "cycleStart": 1796094000,
-                "cycleEnd": 1798772399,
-                "mvStatus": "NOT_ELIGIBLE",
-                "oteStatus": "NOT_ELIGIBLE"
-              }
-            },
-            "payload": {
-              "id": "false_120363408072121312@g.us_3EB0E4B27B4B1B62432A48_67959334682627@lid",
-              "timestamp": 1796825173,
-              "from": "120363408072121312@g.us",
-              "fromMe": false,
-              "source": "app",
-              "body": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-              "to": "67959334682627@lid",
-              "participant": "67959334682627@lid",
-              "hasMedia": false,
-              "media": null,
-              "ack": 2,
-              "location": null,
-              "vCards": null,
-              "ackName": "DEVICE",
-              "replyTo": null,
-              "isGroupStatus": false,
-              "_data": {
-                "Info": {
-                  "Chat": "120363408072121312@g.us",
-                  "Sender": "67959334682627:72@lid",
-                  "IsFromMe": false,
-                  "IsGroup": true,
-                  "AddressingMode": "lid",
-                  "SenderAlt": "553598346070:72@s.whatsapp.net",
-                  "RecipientAlt": "",
-                  "BroadcastListOwner": "",
-                  "BroadcastRecipients": null,
-                  "ID": "3EB0E4B27B4B1B62432A48",
-                  "ServerID": 0,
-                  "Type": "media",
-                  "PushName": "🖖🏽",
-                  "Timestamp": "2026-12-09T14:06:13Z",
-                  "Category": "",
-                  "Multicast": false,
-                  "MediaType": "url",
-                  "Edit": "",
-                  "MsgBotInfo": {
-                    "EditType": "",
-                    "EditTargetID": "",
-                    "EditSenderTimestampMS": "0001-01-01T00:00:00Z",
-                    "ClientThreadID": ""
-                  },
-                  "MsgMetaInfo": {
-                    "TargetID": "",
-                    "TargetSender": "",
-                    "TargetChat": "",
-                    "DeprecatedLIDSession": null,
-                    "ThreadMessageID": "",
-                    "ThreadMessageSenderJID": ""
-                  },
-                  "StanzaTag": "message",
-                  "VerifiedName": null,
-                  "DeviceSentMeta": null
-                },
-                "Message": {
-                  "extendedTextMessage": {
-                    "text": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-                    "matchedText": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-                    "description": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-                    "title": "www.facebook.com",
-                    "previewType": 0,
-                    "contextInfo": {
-                      "expiration": 86400,
-                      "disappearingMode": {
-                        "initiator": 0,
-                        "trigger": 1
-                      }
-                    },
-                    "inviteLinkGroupTypeV2": 0
-                  },
-                  "messageContextInfo": {
-                    "messageSecret": "8/X89rS/BGTXJTya4/fvsm6Gr6fNnpyx3bxwnEqTDEQ=",
-                    "limitSharingV2": {
-                      "sharingLimited": true,
-                      "trigger": 3,
-                      "limitSharingSettingTimestamp": 1778986544749,
-                      "initiatedByMe": false
-                    }
-                  }
-                },
-                "IsEphemeral": false,
-                "IsViewOnce": false,
-                "IsViewOnceV2": false,
-                "IsViewOnceV2Extension": false,
-                "IsDocumentWithCaption": false,
-                "IsLottieSticker": false,
-                "IsAudioSticker": false,
-                "IsGroupMentioned": false,
-                "IsBotInvoke": false,
-                "IsEdit": false,
-                "IsSpoiler": false,
-                "SourceWebMsg": null,
-                "UnavailableRequestID": "",
-                "RetryCount": 0,
-                "NewsletterMeta": null,
-                "RawMessage": {
-                  "extendedTextMessage": {
-                    "text": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-                    "matchedText": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-                    "description": "https://www.facebook.com/usconsulatemonterrey/posts/pfbid02a4rC1GEKSg34Emptb1H5ZMvQC5RQgVhJbvg9jmm4KFXkD8gnMpfwaNDoKweKpBakl",
-                    "title": "www.facebook.com",
-                    "previewType": 0,
-                    "contextInfo": {
-                      "expiration": 86400,
-                      "disappearingMode": {
-                        "initiator": 0,
-                        "trigger": 1
-                      }
-                    },
-                    "inviteLinkGroupTypeV2": 0
-                  },
-                  "messageContextInfo": {
-                    "messageSecret": "8/X89rS/BGTXJTya4/fvsm6Gr6fNnpyx3bxwnEqTDEQ=",
-                    "limitSharingV2": {
-                      "sharingLimited": true,
-                      "trigger": 3,
-                      "limitSharingSettingTimestamp": 1778986544749,
-                      "initiatedByMe": false
-                    }
-                  }
-                },
-                "Status": 3
-              }
-            },
-            "engine": "GOWS",
-            "environment": {
-              "version": "2026.11.1",
-              "engine": "GOWS",
-              "tier": "CORE",
-              "browser": null,
-              "platform": "linux/x64",
-              "worker": {
-                "id": null
-              }
-            }
-          },
-          "webhookUrl": "http://localhost:5679/webhook-test/webhook",
-          "executionMode": "test"
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ]
-  },
   "connections": {
     "Webhook": {
       "main": [
@@ -492,12 +282,9 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "56309e2d-6d06-409e-a38b-de49f77f20a8",
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "128d25b9653565f7c2bab56aa605e9d0ddc12265648b4694fd78646a633f4ad1"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
-  "id": "g6chTkvgH1ogblW8",
   "tags": []
 }
